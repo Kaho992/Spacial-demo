@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>StorySpace</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+    }
+
+    header {
+      background-color: #3b2f2f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      padding: 10px 16px;
+      background-color: #6c4a4a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #543737;
+    }
+
+    /* カード */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 12px;
+    }
+
+    /* 予約表 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #eee;
+    }
+
+    .available {
+      cursor: pointer;
+      color: green;
+      font-weight: bold;
+    }
+
+    .unavailable {
+      color: red;
+      font-weight: bold;
+    }
+
+    .selected {
+      background-color: #6c4a4a;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>StorySpace</h1>
+  <p>物語の世界に没入する読書スペース予約</p>
+</header>
+
+<div class="container">
+
+  <!-- トップ -->
+  <div id="home">
+    <h2>ようこそ</h2>
+    <p>読みたいジャンルに合わせた空間で、特別な読書体験を。</p>
+    <button onclick="showRegister()">新規会員登録</button>
+  </div>
+
+  <!-- 会員登録 -->
+  <div id="register" class="hidden">
+    <h2>新規会員登録</h2>
+    <input type="text" placeholder="お名前">
+    <input type="email" placeholder="メールアドレス">
+    <input type="password" placeholder="パスワード">
+    <button onclick="showSpace()">登録（デモ）</button>
+  </div>
+
+  <!-- 読書スペース一覧 -->
+  <div id="space" class="hidden">
+    <h2>読書スペース一覧</h2>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/id/1064205/800/600">
+        <div class="card-content">
+          <h3>ミステリー</h3>
+          <p>薄暗く、緊張感のある空間。</p>
+          <button onclick="showBooking('ミステリー')">予約する</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/id/1048383/800/600">
+        <div class="card-content">
+          <h3>歴史</h3>
+          <p>重厚感のあるクラシックな雰囲気。</p>
+          <button onclick="showBooking('歴史')">予約する</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/id/1014997/800/600">
+        <div class="card-content">
+          <h3>SF</h3>
+          <p>未来感あふれる近未来デザイン。</p>
+          <button onclick="showBooking('SF')">予約する</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/id/1028700/800/600">
+        <div class="card-content">
+          <h3>文学</h3>
+          <p>静かで落ち着いた書斎風空間。</p>
+          <button onclick="showBooking('文学')">予約する</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/id/1031442/800/600">
+        <div class="card-content">
+          <h3>ファンタジー</h3>
+          <p>異世界を感じる幻想的な空間。</p>
+          <button onclick="showBooking('ファンタジー')">予約する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 予約画面 -->
+  <div id="booking" class="hidden">
+    <h2>予約状況</h2>
+    <p id="selectedSpace"></p>
+
+    <table>
+      <tr>
+        <th>時間</th>
+        <th>6/20</th>
+        <th>6/21</th>
+        <th>6/22</th>
+      </tr>
+      <tr>
+        <td>10:00</td>
+        <td class="available" onclick="selectSlot(this)">◎</td>
+        <td class="unavailable">×</td>
+        <td class="available" onclick="selectSlot(this)">◎</td>
+      </tr>
+      <tr>
+        <td>13:00</td>
+        <td class="unavailable">×</td>
+        <td class="available" onclick="selectSlot(this)">◎</td>
+        <td class="available" onclick="selectSlot(this)">◎</td>
+      </tr>
+      <tr>
+        <td>15:00</td>
+        <td class="available" onclick="selectSlot(this)">◎</td>
+        <td class="unavailable">×</td>
+        <td class="available" onclick="selectSlot(this)">◎</td>
+      </tr>
+    </table>
+
+    <br>
+    <button onclick="completeBooking()">予約確定</button>
+  </div>
+
+</div>
+
+<script>
+  function hideAll() {
+    document.querySelectorAll(".container > div").forEach(div => {
+      div.classList.add("hidden");
+    });
+  }
+
+  function showRegister() {
+    hideAll();
+    document.getElementById("register").classList.remove("hidden");
+  }
+
+  function showSpace() {
+    hideAll();
+    document.getElementById("space").classList.remove("hidden");
+  }
+
+  function showBooking(space) {
+    hideAll();
+    document.getElementById("booking").classList.remove("hidden");
+    document.getElementById("selectedSpace").textContent =
+      "選択中のジャンル：" + space;
+  }
+
+  function selectSlot(cell) {
+    document.querySelectorAll(".available").forEach(c => {
+      c.classList.remove("selected");
+    });
+    cell.classList.add("selected");
+  }
+
+  function completeBooking() {
+    alert("予約が完了しました！（デモ）");
+    showSpace();
+  }
+</script>
+
+</body>
+</html>
